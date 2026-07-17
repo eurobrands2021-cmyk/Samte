@@ -1,0 +1,580 @@
+/* ============================================================
+   سبع سنابل — Principle page styles
+   RTL-native, mobile-first. Logical properties only (§10):
+   never margin-left / left / etc. Documented brand hexes only,
+   plus one sanctioned warm-dark neutral base (§6.2).
+   ============================================================ */
+
+:root {
+  /* --- Brand palette (documented hexes only) --- */
+  --green: #2c9942;   /* Tier-1. Used ONLY: spike crown + audio playing */
+  --white: #f9f9f9;   /* Tier-1. Content surface (the leaf) */
+  --black: #050505;   /* Tier-1. Text on the leaf */
+  --sand:  #f8d09b;   /* Tier-3 secondary. Flat photo-pending fill only */
+
+  /* --- Sanctioned derived base (§6.2: "warm dark neutral, not
+     true/near-black"). The only non-documented values, used
+     strictly as background/margin — never as brand signal. --- */
+  --desk:    #221d17;
+  --desk-2:  #2b241d;
+  --desk-ink:#f4efe7; /* warm off-white text on the desk */
+
+  /* Text hierarchy on the white leaf = black at opacity steps
+     (never a new hue). */
+  --ink:        rgba(5, 5, 5, 0.92);
+  --ink-muted:  rgba(5, 5, 5, 0.60);
+  --ink-faint:  rgba(5, 5, 5, 0.40);
+  --hairline:   rgba(5, 5, 5, 0.12);
+
+  /* --- Type --- */
+  --font-display: "DiabOrient", system-ui, sans-serif;
+  --font-body:    "DiabOrient", system-ui, sans-serif;
+  --font-naskh:   "DiabOrient Naskh", "DiabOrient", serif;
+  --font-latin:   "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid scale (mobile-first) */
+  --fs-eyebrow: clamp(0.8rem, 2.6vw, 0.95rem);
+  --fs-display: clamp(2.7rem, 12vw, 6rem);
+  --fs-lead:    clamp(1.2rem, 4vw, 1.7rem);
+  --fs-body:    clamp(1.02rem, 3vw, 1.18rem);
+  --fs-quote:   clamp(1.6rem, 6.5vw, 3rem);
+  --fs-verse:   clamp(1.3rem, 5vw, 2.1rem);
+  --fs-meta:    clamp(0.72rem, 2.2vw, 0.82rem);
+
+  /* Rhythm */
+  --leaf-max: 46rem;
+  --pad-inline: clamp(1.25rem, 6vw, 4.5rem);
+  --rail: clamp(2.75rem, 9vw, 7rem); /* start-margin rail for the spike */
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.95;               /* generous for Arabic */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Latin numerals / occasional Latin — calm supporting voice */
+.num, time, [data-num] {
+  font-family: var(--font-latin);
+  font-weight: 300;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0.01em;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 0;
+  background: var(--black);
+  color: var(--white);
+  padding: 0.6em 1.1em;
+  border-radius: 0 0 var(--radius) 0;
+  z-index: 20;
+}
+.skip-link:focus { inset-block-start: 0; }
+
+/* ---------- Desk (dark margin) + leaf layout ---------- */
+.desk {
+  position: relative;
+  min-block-size: 100vh;
+  padding-block: clamp(1.5rem, 6vw, 4rem);
+  padding-inline: clamp(0.75rem, 4vw, 3rem);
+}
+
+/* The archival document leaf (official white) */
+.leaf {
+  position: relative;
+  z-index: 2;
+  max-inline-size: var(--leaf-max);
+  margin-inline: auto;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 30px 70px -30px rgba(0, 0, 0, 0.65);
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+  padding-inline-start: 0;
+  padding-inline-end: var(--pad-inline);
+}
+
+/* Content column. The spike rail lives in its start gutter, so the
+   rail spans only the content — never the footer. */
+.leaf__body {
+  position: relative;
+  padding-inline-start: var(--rail);
+}
+
+/* ---------- Header ---------- */
+.leaf__head { margin-block-end: clamp(2rem, 6vw, 3.5rem); }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-weight: 200;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  margin: 0 0 clamp(1.2rem, 4vw, 2rem);
+}
+.eyebrow__idx {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5em;
+  line-height: 1;
+  color: var(--ink);
+}
+.eyebrow__rule {
+  block-size: 1px;
+  flex: 1;
+  background: var(--hairline);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;               /* heaviest = highest priority */
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.root {
+  margin: clamp(0.9rem, 3vw, 1.4rem) 0 0;
+  font-weight: 400;
+  font-size: var(--fs-body);
+  color: var(--ink-muted);
+}
+.root strong { font-weight: 800; color: var(--ink); }
+
+/* ---------- Verse (scripture, Naskh) ---------- */
+.verse {
+  margin: 0 0 clamp(2rem, 6vw, 3.5rem);
+  padding-block-end: clamp(1.4rem, 4vw, 2rem);
+  border-block-end: 1px solid var(--hairline);
+}
+.verse__text {
+  margin: 0;
+  font-family: var(--font-naskh);
+  font-weight: 400;
+  font-size: var(--fs-verse);
+  line-height: 1.7;
+  color: var(--ink);
+}
+.verse__ref {
+  display: block;
+  margin-block-start: 0.6em;
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+/* ---------- Context (narrator, minimal) ---------- */
+.context {
+  margin: 0 0 clamp(2.5rem, 7vw, 4rem);
+  font-weight: 300;
+  font-size: var(--fs-lead);
+  line-height: 1.75;
+  color: var(--ink);
+  max-inline-size: 34rem;
+}
+
+/* ---------- Section label ---------- */
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  font-weight: 800;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 0 0 1.1em;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  block-size: 1px;
+  background: var(--hairline);
+  transform: translateY(-0.3em);
+}
+
+/* ---------- Audio evidence ---------- */
+.audio {
+  margin: 0 0 clamp(2.5rem, 7vw, 4rem);
+  padding: clamp(1.2rem, 4vw, 1.8rem);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: rgba(5, 5, 5, 0.02);
+}
+.audio__title {
+  font-weight: 400;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  margin: 0 0 1.1em;
+}
+
+/* Player (shown when a real recording is present) */
+.player { display: none; }
+.audio[data-state="ready"] .player { display: block; }
+.audio[data-state="ready"] .audio__pending { display: none; }
+
+.player__top {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 3vw, 1.2rem);
+}
+.player__btn {
+  flex: none;
+  inline-size: clamp(3rem, 12vw, 3.6rem);
+  block-size: clamp(3rem, 12vw, 3.6rem);
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.player__btn svg { inline-size: 42%; block-size: 42%; }
+.player__btn .icon-pause { display: none; }
+.player__btn:hover { background: rgba(5, 5, 5, 0.06); }
+.player__btn:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* THE PLAYING STATE — one of the two sanctioned green uses */
+.audio.is-playing .player__btn {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.audio.is-playing .player__btn .icon-play { display: none; }
+.audio.is-playing .player__btn .icon-pause { display: block; }
+
+.player__meta { flex: 1; min-inline-size: 0; }
+.player__scrub {
+  position: relative;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--hairline);
+  cursor: pointer;
+  margin-block-end: 0.6em;
+}
+.player__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;     /* RTL: grows from the right edge */
+  inline-size: 0%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.audio.is-playing .player__fill { background: var(--green); }
+.player__scrub:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+
+.player__time {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-meta);
+  color: var(--ink-muted);
+}
+
+/* Pending (no recording attached yet) */
+.audio__pending {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  color: var(--ink-muted);
+  font-weight: 300;
+  font-size: var(--fs-body);
+}
+.audio__pending .dot {
+  flex: none;
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+}
+
+/* Transcript */
+.transcript { margin-block-start: clamp(1.3rem, 4vw, 1.8rem); }
+.transcript__toggle {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0.3em 0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.transcript__toggle::after {
+  content: "";
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+.transcript[open] .transcript__toggle::after { transform: rotate(-135deg); }
+.transcript__body {
+  margin-block-start: 1em;
+  padding-inline-start: 1em;
+  border-inline-start: 2px solid var(--hairline);
+}
+.transcript__seg { margin: 0 0 1em; }
+.transcript__seg--sumait {
+  font-family: var(--font-naskh);      /* his own voice = the Naskh hand */
+  font-weight: 400;
+  font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+  line-height: 1.8;
+  color: var(--ink);
+}
+.transcript__seg--interviewer {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: normal;
+  font-size: var(--fs-body);
+  color: var(--ink-muted);
+}
+.transcript__seg--interviewer::before {
+  content: "المُحاوِر: ";
+  font-weight: 800;
+  color: var(--ink-faint);
+}
+
+/* ---------- Direct quote ---------- */
+.quote {
+  margin: 0 0 clamp(2.5rem, 7vw, 4rem);
+  padding-inline-start: clamp(1rem, 4vw, 1.6rem);
+  border-inline-start: 3px solid var(--green);
+}
+.quote__text {
+  margin: 0;
+  font-family: var(--font-naskh);
+  font-weight: 400;
+  font-size: var(--fs-quote);
+  line-height: 1.55;
+  color: var(--ink);
+}
+.quote__source {
+  display: block;
+  margin-block-start: 0.9em;
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+/* ---------- Photo slot (labelled pending — never stock/AI) ---------- */
+.photo {
+  margin: 0 0 clamp(2.5rem, 7vw, 4rem);
+}
+.photo__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--sand);           /* flat Tier-3 fill */
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.photo__note {
+  margin: 0;
+  max-inline-size: 22ch;
+  text-align: center;
+  color: var(--black);               /* black only on secondary bg */
+  font-weight: 400;
+  font-size: var(--fs-body);
+  padding: 1.5em;
+}
+.photo__tag {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-start: 0.9rem;
+  font-size: var(--fs-meta);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  opacity: 0.55;
+}
+
+/* ---------- Live-Now slot (empty, labelled) ---------- */
+.livenow {
+  margin: 0 0 clamp(2.5rem, 7vw, 4rem);
+  padding: clamp(1rem, 3.5vw, 1.4rem) clamp(1.1rem, 4vw, 1.6rem);
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  flex-wrap: wrap;
+}
+.livenow__label {
+  font-weight: 800;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.livenow__note {
+  font-weight: 300;
+  font-size: var(--fs-meta);
+  color: var(--ink-faint);
+}
+
+/* ---------- Back-link ---------- */
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 400;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.4em 0;
+}
+.backlink__arrow {
+  transition: transform 0.25s ease;
+  /* RTL: "back" points to the right (start), so arrow ► toward start */
+}
+.backlink:hover .backlink__arrow { transform: translateX(0.3em); }
+.backlink[aria-disabled="true"] { color: var(--ink-muted); cursor: default; }
+
+/* ---------- Footer (official logo sign-off) ---------- */
+.leaf__foot {
+  margin-block-start: clamp(2rem, 6vw, 3.5rem);
+  padding-block-start: clamp(1.6rem, 5vw, 2.4rem);
+  padding-inline-start: var(--rail);
+  border-block-start: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.2rem, 4vw, 2rem);
+}
+.leaf__foot .logo { inline-size: clamp(8.5rem, 30vw, 11rem); flex: none; }
+.leaf__foot .logo img { inline-size: 100%; block-size: auto; display: block; }
+.foot__note {
+  font-weight: 200;
+  font-size: var(--fs-meta);
+  color: var(--ink-muted);
+  max-inline-size: 24ch;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   SIGNATURE ELEMENT — the growing ink-thread spike (§7.6)
+   Ink-on-paper, in the start (right) gutter of the leaf — the
+   Handmarks spirit (his own hand). Grows with scroll; the ONLY
+   place motion is spent. Sticky, so it stays beside the reader
+   and works identically on mobile and desktop.
+   ============================================================ */
+.spike-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--rail);
+  z-index: 1;
+  pointer-events: none;
+}
+.spike-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  block-size: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: clamp(1.5rem, 5vh, 3rem);
+}
+.spike {
+  block-size: 100%;
+  inline-size: auto;
+  max-inline-size: 100%;
+  overflow: visible;
+}
+
+/* Draw-on with scroll. --grow (stem) and --grow2 (grains/tip)
+   are set by JS from scroll progress; --crown fades the green. */
+.spike path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.42;
+}
+.spike .stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--grow, 0));
+}
+.spike .grain,
+.spike .tip {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--grow2, 0));
+  /* fade in quickly as they start drawing — avoids a stray cap-dot
+     at the fully-undrawn state */
+  opacity: calc(0.42 * clamp(0, var(--grow2, 0) * 6, 1));
+}
+.spike .stem {
+  opacity: calc(0.42 * clamp(0, var(--grow, 0) * 12, 1));
+}
+/* Green crown — inks in only at full growth (sanctioned green #1) */
+.spike .crown path {
+  stroke: var(--green);
+  opacity: calc(var(--crown, 0) * 0.95);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--grow2, 0));
+}
+
+/* Small seed mark at the base */
+.spike .seed {
+  fill: var(--ink);
+  stroke: none;
+  opacity: calc(0.3 + var(--grow, 0) * 0.4);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (min-width: 48rem) {
+  .leaf {
+    padding-inline-start: max(var(--rail), var(--pad-inline));
+  }
+}
+
+/* ============================================================
+   Reduced motion — complete static fallback (§10).
+   Spike renders FULLY GROWN and green; nothing depends on motion.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+  .spike .stem,
+  .spike .grain,
+  .spike .tip,
+  .spike .crown path { stroke-dashoffset: 0 !important; }
+  .spike .crown path { opacity: 0.95 !important; }
+  .spike .seed { opacity: 0.7 !important; }
+  .backlink__arrow, .transcript__toggle::after,
+  .player__btn, .player__fill { transition: none !important; }
+}

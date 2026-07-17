@@ -1,0 +1,7 @@
+# Local dev / preview tooling (not part of the static site)
+node_modules/
+scratch/
+scratch-*.js
+package.json
+package-lock.json
+.DS_Store

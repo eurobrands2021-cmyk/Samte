@@ -1,0 +1,82 @@
+/* ============================================================
+   Official Direct Aid Society typeface — DiabOrient012 (9 weights)
+   Self-hosted woff2. Weight axis carries hierarchy (§6.4):
+   heaviest = highest priority. The single "Traditional" Naskh
+   weight is given its own family so it is only ever invoked
+   deliberately — for scripture and for Dr. Al-Sumait's own voice.
+
+   NOTE ON LICENSING (§6.8 / §11): DiabOrient012 is the official
+   Direct Aid Society font, supplied for this build. Verify the
+   web-embedding terms in the original font package before a
+   production deploy.
+   ============================================================ */
+
+@font-face {
+  font-family: "DiabOrient";
+  src: url("../assets/fonts/DiabOrient012-UltraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DiabOrient";
+  src: url("../assets/fonts/DiabOrient012-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DiabOrient";
+  src: url("../assets/fonts/DiabOrient012-SemiLight.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DiabOrient";
+  src: url("../assets/fonts/DiabOrient012-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DiabOrient";
+  src: url("../assets/fonts/DiabOrient012-Heavy.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DiabOrient";
+  src: url("../assets/fonts/DiabOrient012-VeryHeavy.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The one traditional (Naskh) weight — deliberate, separate family. */
+@font-face {
+  font-family: "DiabOrient Naskh";
+  src: url("../assets/fonts/DiabOrient012-Traditional.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Latin/numeral companion — geometric, low-contrast, subset to
+   Latin + digits only. Calm supporting voice, never a second
+   display face (§6.4). */
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/Outfit-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/Outfit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
