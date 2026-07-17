@@ -1,0 +1,285 @@
+/* =========================================================================
+   سبع سنابل — Principle page prototype
+   Diab Orient 012 · Direct Aid Society brand system · RTL-native
+   ========================================================================= */
+
+/* ----- Fonts (self-hosted, official 9-weight family) --------------------- */
+@font-face{font-family:"Diab Orient";src:url("assets/fonts/diab-light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Diab Orient";src:url("assets/fonts/diab-semilight.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Diab Orient";src:url("assets/fonts/diab-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Diab Orient";src:url("assets/fonts/diab-heavy.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Diab Orient";src:url("assets/fonts/diab-veryheavy.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+/* the one traditional Naskh weight — reserved for his verbatim words */
+@font-face{font-family:"Diab Naskh";src:url("assets/fonts/diab-traditional.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* ----- Brand tokens (documented hex only) -------------------------------- */
+:root{
+  /* Tier 1 official */
+  --white:#F9F9F9;
+  --ink:#050505;
+  --green:#2C9942;
+  /* warm dark neutral canvas — deliberately NOT near-black (§6.2) */
+  --soil:#1C1712;
+  --soil-raised:#241D16;
+  /* Tier 3 secondary — background only, black text only (§6.2) */
+  --field:#E2EED6;
+  /* warm off-whites = tints of official white, not a new hue */
+  --on-soil:#EFE7DD;
+  --on-soil-dim:rgba(239,231,221,.60);
+  --on-soil-faint:rgba(239,231,221,.34);
+  --hair:rgba(239,231,221,.12);
+
+  --col:41rem;              /* reading column */
+  --gutter:clamp(2.75rem,10vw,3.75rem); /* start-edge gutter for the thread */
+  --unit:8px;               /* modular rhythm from the brand grid */
+  --radius:18px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ----- Reset-ish --------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Diab Orient",system-ui,sans-serif;
+  font-weight:300;
+  background:var(--soil);
+  color:var(--on-soil);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"kern" 1;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+
+/* faint warm vignette so the "soil" reads as a place, not a flat swatch */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 88% -8%,rgba(44,153,66,.05),transparent 42%),
+    radial-gradient(120% 90% at 10% 108%,rgba(0,0,0,.35),transparent 55%);
+}
+
+/* ----- Layout scaffold --------------------------------------------------- */
+.page{max-width:calc(var(--col) + var(--gutter));margin-inline:auto;padding-inline:clamp(1.1rem,5vw,2rem)}
+.col{position:relative;padding-inline-start:var(--gutter)}
+
+/* the growth-thread lives in the start gutter, spanning the whole article */
+.thread{
+  position:absolute;inset-block:0;inset-inline-start:0;
+  width:var(--gutter);pointer-events:none;z-index:1;
+}
+.thread svg{position:absolute;inset:0;width:100%;height:100%}
+.thread .thread-line{
+  fill:none;stroke:var(--green);stroke-width:2.25;
+  stroke-linecap:round;
+  filter:drop-shadow(0 0 5px rgba(44,153,66,.35));
+}
+.thread .thread-track{fill:none;stroke:var(--hair);stroke-width:1.25;stroke-dasharray:2 5}
+
+/* budding leaf-nodes on the thread */
+.node{
+  position:absolute;inset-inline-start:calc(var(--gutter)/2);
+  width:15px;height:15px;transform:translate(50%,-50%) scale(.2);
+  color:var(--green);opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);
+  z-index:2;
+}
+.node svg{width:100%;height:100%;display:block;fill:currentColor}
+.node.is-budded{opacity:1;transform:translate(50%,-50%) scale(1)}
+
+/* ----- Header ------------------------------------------------------------ */
+.masthead{padding-block:clamp(3.5rem,11vh,6rem) clamp(1.75rem,5vh,3rem)}
+.seed{
+  width:clamp(52px,13vw,68px);color:var(--green);margin-block-end:calc(var(--unit)*3.5);
+}
+.seed svg{width:100%;height:auto;display:block;fill:currentColor;
+  filter:drop-shadow(0 6px 18px rgba(44,153,66,.28))}
+.eyebrow{
+  font-weight:400;font-size:clamp(.86rem,2.4vw,1rem);letter-spacing:.02em;
+  color:var(--on-soil-dim);margin:0 0 calc(var(--unit)*1.25);
+  display:flex;align-items:baseline;gap:.6ch;
+}
+.eyebrow .num{
+  font-weight:700;color:var(--green);font-size:1.15em;
+  font-feature-settings:"kern" 1;
+}
+.title{
+  font-weight:900;font-size:clamp(2.7rem,11vw,4.6rem);line-height:1.02;
+  margin:0;color:var(--white);letter-spacing:-.01em;
+}
+.context{
+  font-weight:300;font-size:clamp(1.08rem,3.2vw,1.32rem);line-height:1.85;
+  color:var(--on-soil);max-width:34ch;margin:calc(var(--unit)*3) 0 0;
+  text-wrap:balance;
+}
+
+/* the Qur'anic seed of the metaphor, quiet */
+.ayah{
+  margin-block:calc(var(--unit)*3) 0;padding-inline-start:1rem;
+  border-inline-start:2px solid var(--hair);
+  font-weight:300;color:var(--on-soil-faint);font-size:.95rem;line-height:1.9;
+}
+.ayah b{font-weight:400;color:var(--on-soil-dim)}
+
+/* ----- Sections ---------------------------------------------------------- */
+section{padding-block:clamp(2.25rem,7vh,4rem)}
+.s-label{
+  font-weight:400;font-size:.82rem;letter-spacing:.14em;
+  color:var(--on-soil-faint);margin:0 0 calc(var(--unit)*2);
+  text-transform:none;
+}
+
+/* ----- Documentary photo (edge-touching frame, §6.5) --------------------- */
+.figure{margin:0}
+.frame{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  background:var(--soil-raised);
+  /* touches its own edges; portrait documentary ratio */
+  aspect-ratio:4/5;box-shadow:0 24px 60px -30px rgba(0,0,0,.8);
+}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.frame::after{ /* keeps any future overlay off the focal point, top-weighted */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(28,23,18,.28),transparent 42%);
+}
+.caption{
+  display:flex;flex-wrap:wrap;gap:.4ch 1ch;align-items:baseline;
+  margin-block-start:calc(var(--unit)*1.5);
+  font-weight:400;font-size:.86rem;color:var(--on-soil-dim);
+}
+.caption .src{color:var(--on-soil-faint);font-size:.8rem}
+
+/* placeholder variant if no verified photo is supplied (§6.5) */
+.frame.is-placeholder{display:grid;place-items:center;background:var(--field)}
+.frame.is-placeholder span{color:var(--ink);font-weight:400;font-size:.9rem;opacity:.7}
+
+/* ----- Primary evidence: audio + transcript ------------------------------ */
+.evidence{
+  background:var(--white);color:var(--ink);border-radius:var(--radius);
+  padding:clamp(1.25rem,5vw,2rem);box-shadow:0 24px 60px -34px rgba(0,0,0,.75);
+}
+.player{
+  display:flex;align-items:center;gap:calc(var(--unit)*1.75);
+  padding-block-end:calc(var(--unit)*2.25);
+  border-block-end:1px solid rgba(5,5,5,.08);
+}
+.play{
+  flex:0 0 auto;inline-size:56px;block-size:56px;border-radius:50%;
+  border:none;cursor:pointer;background:var(--ink);color:var(--white);
+  display:grid;place-items:center;transition:background .25s var(--ease),transform .15s var(--ease);
+}
+.play:hover{transform:scale(1.05)}
+.play:active{transform:scale(.96)}
+.play svg{width:22px;height:22px;fill:currentColor}
+.play .i-pause{display:none}
+/* GREEN appears here — the audio "playing" signal state (§6.2) */
+.evidence.is-playing .play{background:var(--green)}
+.evidence.is-playing .play .i-play{display:none}
+.evidence.is-playing .play .i-pause{display:block}
+
+.player-body{flex:1 1 auto;min-width:0}
+.player-title{font-weight:700;font-size:1rem;margin:0 0 .5rem;color:var(--ink)}
+.player-title small{font-weight:400;color:rgba(5,5,5,.5);font-size:.82rem}
+.scrub{
+  position:relative;height:6px;border-radius:99px;background:rgba(5,5,5,.1);
+  cursor:pointer;overflow:hidden;
+}
+.scrub-fill{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--ink);border-radius:99px}
+.evidence.is-playing .scrub-fill{background:var(--green)}
+.times{
+  display:flex;justify-content:space-between;margin-block-start:.55rem;
+  font-weight:400;font-size:.8rem;color:rgba(5,5,5,.55);
+  font-feature-settings:"kern" 1;
+}
+.evidence.is-unavailable .play{background:rgba(5,5,5,.16);color:rgba(5,5,5,.4);cursor:not-allowed;transform:none}
+.evidence.is-unavailable .scrub{opacity:.5}
+
+.audio-note{
+  margin:.85rem 0 0;font-weight:400;font-size:.82rem;line-height:1.6;
+  color:rgba(5,5,5,.55);display:none;
+}
+.evidence.is-unavailable .audio-note{display:block}
+
+/* transcript — the real primary material carries the weight */
+.transcript{margin-block-start:calc(var(--unit)*2.5)}
+.transcript p{margin:0 0 1.1rem;font-weight:300;font-size:clamp(1.05rem,2.9vw,1.22rem);line-height:1.95;color:var(--ink)}
+.transcript p:last-child{margin-bottom:0}
+.transcript .interviewer{
+  color:rgba(5,5,5,.5);font-weight:400;font-size:.95em;
+  border-inline-start:2px solid var(--green);padding-inline-start:.7rem;
+}
+
+/* ----- Sourced quote (Naskh, secondary-color surface, black text) -------- */
+.quote-card{
+  background:var(--field);color:var(--ink);border-radius:var(--radius);
+  padding:clamp(1.75rem,6vw,3rem) clamp(1.5rem,5vw,2.5rem);
+  position:relative;
+}
+.quote-card .mark{
+  font-family:"Diab Naskh",serif;font-size:4rem;line-height:0;color:var(--green);
+  opacity:.5;position:absolute;inset-block-start:1.4rem;inset-inline-start:1.6rem;
+}
+blockquote{
+  margin:0;font-family:"Diab Naskh","Diab Orient",serif;font-weight:400;
+  font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.7;color:var(--ink);
+}
+.attrib{
+  margin-block-start:calc(var(--unit)*2.25);font-family:"Diab Orient",sans-serif;
+  font-weight:700;font-size:1rem;color:var(--ink);
+  display:flex;align-items:center;gap:.7ch;
+}
+.attrib::before{content:"";inline-size:1.6rem;block-size:2px;background:var(--ink);opacity:.4}
+
+/* ----- Live Now slot — honest empty state (§5 / §7.4 / §9) --------------- */
+.livenow{
+  border:1.5px dashed var(--hair);border-radius:var(--radius);
+  padding:clamp(1.1rem,4vw,1.5rem);display:flex;flex-wrap:wrap;gap:.5rem 1rem;
+  align-items:center;justify-content:space-between;
+}
+.livenow .ln-label{font-weight:700;color:var(--on-soil-dim);font-size:.95rem}
+.livenow .ln-status{font-weight:400;color:var(--on-soil-faint);font-size:.82rem;line-height:1.6}
+.livenow .ln-dot{inline-size:8px;block-size:8px;border-radius:50%;background:var(--on-soil-faint);display:inline-block;margin-inline-end:.5ch;vertical-align:middle}
+
+/* ----- Footer ------------------------------------------------------------ */
+.foot{
+  padding-block:clamp(3rem,9vh,5rem) clamp(2rem,6vh,3rem);
+  border-block-start:1px solid var(--hair);margin-block-start:clamp(2rem,6vh,3.5rem);
+}
+.backlink{
+  display:inline-flex;align-items:center;gap:.6ch;
+  font-weight:700;font-size:1.05rem;color:var(--on-soil);text-decoration:none;
+  margin-block-end:calc(var(--unit)*4);transition:gap .2s var(--ease),color .2s var(--ease);
+}
+.backlink:hover{color:var(--green);gap:1ch}
+.backlink .arrow{transition:transform .2s var(--ease)}
+.backlink:hover .arrow{transform:translateX(4px)} /* RTL: arrow points/moves toward start */
+.wordmark{font-weight:800;font-size:1.15rem;color:var(--on-soil);margin:0}
+.foot-meta{font-weight:400;color:var(--on-soil-faint);font-size:.82rem;margin:.5rem 0 0;line-height:1.7}
+
+/* ----- Reveal animation (opt-in, motion-safe) ---------------------------- */
+.reveal{opacity:0;transform:translateY(20px)}
+.reveal.is-in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+
+/* spike-tip pulse while audio plays */
+@keyframes seedPulse{0%,100%{filter:drop-shadow(0 6px 18px rgba(44,153,66,.28))}50%{filter:drop-shadow(0 6px 26px rgba(44,153,66,.6))}}
+body.audio-live .seed svg{animation:seedPulse 1.9s var(--ease) infinite}
+
+/* ======================================================================== */
+/* Reduced motion — complete static fallback (§10, §2.2, §12.3)              */
+/* ======================================================================== */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .node{opacity:1!important;transform:translate(50%,-50%) scale(1)!important;transition:none!important}
+  .thread .thread-line{stroke-dashoffset:0!important;transition:none!important}
+  body.audio-live .seed svg{animation:none!important}
+  .backlink,.play,.node{transition:none!important}
+}
+
+/* small screens: pull the thread gutter in a touch */
+@media (max-width:520px){
+  :root{--gutter:clamp(2.25rem,9vw,2.75rem)}
+  .col{padding-inline-start:var(--gutter)}
+}

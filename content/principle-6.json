@@ -1,0 +1,62 @@
+{
+  "_note": "Canonical content model for one testament (وصية). The rendered page (../index.html) is the template view of this record. Keeping the content here — not fused into markup logic — is what lets Entry A (Testaments) and Entry B (Living Map) render from ONE model later, and lets locales be added without a structural rewrite (PRD §3, §4.3, §10). To add English/French later, wrap the string fields in a locale map (e.g. \"title\": { \"ar\": \"…\", \"en\": \"…\" }).",
+
+  "id": "happiness-through-giving",
+  "number": 6,
+  "principle": "السعادة في العطاء",
+  "eyebrow": "الوصية السادسة",
+
+  "geo": {
+    "anchor": "the interview segment held on audio",
+    "note": "Principle #6 is the one with real primary-source audio (PRD §4.2)."
+  },
+
+  "context": "في قلب الأدغال الإفريقية، سُئل الطبيبُ الذي ترك الطبَّ عن السعادة — فأجاب من تجربته، لا من كتاب.",
+
+  "metaphor": {
+    "source": "القرآن الكريم — سورة البقرة، الآية ٢٦١",
+    "ayah": "مَثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ",
+    "usage": "منها اسم هذا العمل: سبع سنابل."
+  },
+
+  "photo": {
+    "src": "assets/img/alsumait-field.jpg",
+    "alt": "الدكتور عبدالرحمن السميط يجلس على جذع شجرة في أحد ميادين العمل بإفريقيا.",
+    "caption": "د. عبدالرحمن السميط في أحد ميادين العمل بإفريقيا.",
+    "credit": "صورة أرشيفية — جمعية العون المباشر",
+    "owned": true,
+    "note": "Direct Aid-owned documentary photography only. If unavailable at build time, render a labelled brand-colour placeholder — never stock/AI (PRD §6.5)."
+  },
+
+  "primaryAudio": {
+    "src": "assets/audio/principle-6.m4a",
+    "title": "مقطع من مقابلة مصوّرة",
+    "voice": "بصوت الدكتور السميط",
+    "available": false,
+    "handling": "Build the player for the real recording; if the file is absent it degrades to a labelled unavailable state. Never substitute synthetic/TTS voice (PRD §8, §10).",
+    "transcript": [
+      { "speaker": "subject", "text": "أنا شخصٌ عاديّ، مثلي مثل كلِّ مواطنٍ أو مقيمٍ في هذه الأرض الطيّبة، أرضِ العربِ والمسلمين، يبحث عن السعادة. وغالبيّةُ الناس تبحث عن السعادة في المال؛ يظنّون أنّهم كلّما زادت أموالُهم، صاروا أسعد." },
+      { "speaker": "interviewer", "text": "هل وجدتَها هنا، في الأدغال؟" },
+      { "speaker": "subject", "text": "أنا أعتقد أنّي، أنا وزوجتي وأولادي، وجدنا السعادةَ هنا." }
+    ]
+  },
+
+  "quote": {
+    "text": "أنا أعتقد أنّي، أنا وزوجتي وأولادي، وجدنا السعادةَ هنا.",
+    "attribution": "د. عبدالرحمن السميط",
+    "verbatim": true,
+    "note": "Verbatim excerpt of the cleared transcript, ≤15 words, attributed (PRD §8, §9)."
+  },
+
+  "liveNow": {
+    "enabled": false,
+    "status": "بانتظار مصدرٍ موثّقٍ ومؤرَّخ من جمعية العون المباشر — لا تُعرض أيّ أرقامٍ قبل ذلك.",
+    "note": "UI slot exists but shows no numbers until a verified, dated Direct Aid source exists (PRD §5, §7.4, §9). Never fabricate."
+  },
+
+  "backLink": {
+    "label": "العودة إلى السنابل السبع",
+    "href": "#",
+    "note": "Placeholder target — the Testaments/Map hub is a later phase (PRD §4.3, §7.2)."
+  }
+}
